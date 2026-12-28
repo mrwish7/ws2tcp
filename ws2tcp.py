@@ -63,13 +63,12 @@ def start_tcp_server():
             ws = start_websocket_connection()
             if ws is not None:
                 # Start a new thread to handle the client
-                client_thread = threading.Thread(target=handle_client, args=(client_socket, ws))
+                client_thread = threading.Thread(target=handle_client, args=(client_socket, ws), daemon=True)
                 client_thread.start()
             else:
                 client_socket.close()
         except (SystemExit, KeyboardInterrupt):
-            if connection:
-                connection.close()
+            server_socket.close()
             break
 
 # Start the server
