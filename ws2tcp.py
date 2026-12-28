@@ -31,7 +31,7 @@ def handle_client(client_socket, ws):
                 data = data.encode('utf-8')
 
             # Forward the data to the client
-            client_socket.send(data)
+            client_socket.sendall(data)
     except Exception as e:
         print(f"Error: {e}")
     finally:
@@ -52,8 +52,9 @@ def start_websocket_connection():
 # Main function to start the TCP server
 def start_tcp_server():
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server_socket.bind((TCP_HOST, TCP_PORT))
-    server_socket.listen(1)
+    server_socket.listen(5)
     print(f"Listening on {TCP_HOST}:{TCP_PORT}...")
 
     while True:
