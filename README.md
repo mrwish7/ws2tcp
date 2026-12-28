@@ -34,3 +34,10 @@ A Python websocket to TCP server to enable forwarding RDS data from FM-DX-Webser
 
  - Once the server is started, open RDS Spy to start receiving RDS data. RDS Spy must be configured for TCP input, on the interface and port that you have specified to the Python script.
  - Once finished, press `Ctrl+C` in the terminal to stop the service cleanly.
+
+### Analyzing RDS data on Linux with `redsea`
+On Linux, you can also pipe the TCP stream directly into [redsea](https://github.com/windytan/redsea) using `netcat` (`nc`) to decode the RDS groups as JSON in the terminal (using `-i hex` for RDS Hex input):
+
+```bash
+nc 127.0.0.1 7373 | redsea -i hex
+```
