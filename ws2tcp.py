@@ -76,4 +76,5 @@ def start_tcp_server():
             break
 
 # Start the server
-start_tcp_server()
+if __name__ == "__main__":
+    start_tcp_server()
