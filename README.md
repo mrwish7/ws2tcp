@@ -33,4 +33,4 @@ A Python websocket to TCP server to enable forwarding RDS data from FM-DX-Webser
   ```
 
  - Once the server is started, open RDS Spy to start receiving RDS data. RDS Spy must be configured for TCP input, on the interface and port that you have specified to the Python script.
- - Once finished, in Windows you will probably need to close the terminal to stop the service, as it ignores keyboard interrupts.
+ - Once finished, press `Ctrl+C` in the terminal to stop the service cleanly.
