@@ -23,18 +23,21 @@ def handle_client(client_socket, ws):
         while True:
             # Receive data from the WebSocket
             data = ws.recv()
+            if not data:
+                break
 
             # Make sure the variable is bytes
             if isinstance(data, str):
                 data = data.encode('utf-8')
 
             # Forward the data to the client
-            client_socket.send(data)
+            client_socket.sendall(data)
     except Exception as e:
         print(f"Error: {e}")
     finally:
-        # Close the client socket
+        # Close both client and WebSocket connections
         client_socket.close()
+        ws.close()
 
 # Function to start the WebSocket connection
 def start_websocket_connection():
@@ -49,8 +52,9 @@ def start_websocket_connection():
 # Main function to start the TCP server
 def start_tcp_server():
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server_socket.bind((TCP_HOST, TCP_PORT))
-    server_socket.listen(1)
+    server_socket.listen(5)
     print(f"Listening on {TCP_HOST}:{TCP_PORT}...")
 
     while True:
@@ -63,14 +67,14 @@ def start_tcp_server():
             ws = start_websocket_connection()
             if ws is not None:
                 # Start a new thread to handle the client
-                client_thread = threading.Thread(target=handle_client, args=(client_socket, ws))
+                client_thread = threading.Thread(target=handle_client, args=(client_socket, ws), daemon=True)
                 client_thread.start()
             else:
                 client_socket.close()
         except (SystemExit, KeyboardInterrupt):
-            if connection:
-                connection.close()
+            server_socket.close()
             break
 
 # Start the server
-start_tcp_server()
+if __name__ == "__main__":
+    start_tcp_server()
