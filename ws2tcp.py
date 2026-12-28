@@ -23,6 +23,8 @@ def handle_client(client_socket, ws):
         while True:
             # Receive data from the WebSocket
             data = ws.recv()
+            if not data:
+                break
 
             # Make sure the variable is bytes
             if isinstance(data, str):
@@ -33,8 +35,9 @@ def handle_client(client_socket, ws):
     except Exception as e:
         print(f"Error: {e}")
     finally:
-        # Close the client socket
+        # Close both client and WebSocket connections
         client_socket.close()
+        ws.close()
 
 # Function to start the WebSocket connection
 def start_websocket_connection():
